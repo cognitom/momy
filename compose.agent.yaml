@@ -7,6 +7,8 @@ services:
     working_dir: /app
     labels:
       polar.commands: "node,npm,npx"
+    # Reap orphaned processes, since PID 1 is sleep.
+    init: true
     # Named volumes are created as root. Work runs as the node user (uid 1000).
     command: sh -c "chown node:node /app/node_modules && exec sleep infinity"
     healthcheck:
